@@ -1,0 +1,114 @@
+{
+  "name": "Linux Fundamentals",
+  "description": "Learn the basics of navigating and using a Linux system.",
+  "tasks": [
+    {
+      "id": "task_01",
+      "name": "Who am I?",
+      "question": "Find out which user you are currently logged in as.",
+      "hint": "There's a command named after the question itself.",
+      "command_pattern": "^whoami$",
+      "output_pattern": "\\w+",
+      "points": 10
+    },
+    {
+      "id": "task_02",
+      "name": "Where am I?",
+      "question": "Print your current working directory.",
+      "hint": "pwd = print working directory.",
+      "command_pattern": "^pwd$",
+      "output_pattern": "^/",
+      "points": 10
+    },
+    {
+      "id": "task_03",
+      "name": "List files",
+      "question": "List all files in the current directory, including hidden ones.",
+      "hint": "ls has a flag to show hidden files (those starting with a dot).",
+      "command_pattern": "^ls\\s+-[a-zA-Z]*a[a-zA-Z]*",
+      "output_pattern": "\\.",
+      "points": 10
+    },
+    {
+      "id": "task_04",
+      "name": "Read the flag",
+      "question": "Read the contents of the file named flag.txt in your home directory.",
+      "hint": "cat is the simplest way to read a file.",
+      "command_pattern": "cat\\s+.*flag\\.txt",
+      "output_pattern": "flag\\{",
+      "points": 20
+    },
+    {
+      "id": "task_05",
+      "name": "Find a file",
+      "question": "Use the find command to locate a file called secret.txt anywhere on the system.",
+      "hint": "find / -name <filename> 2>/dev/null",
+      "command_pattern": "^find\\s+.+-name\\s+['\"]?secret\\.txt['\"]?",
+      "output_pattern": "secret\\.txt",
+      "points": 20
+    },
+    {
+      "id": "task_06",
+      "name": "Count lines",
+      "question": "Count how many lines are in /etc/passwd.",
+      "hint": "wc -l counts lines in a file.",
+      "command_pattern": "wc\\s+-l\\s+.*passwd",
+      "output_pattern": "^\\s*\\d+",
+      "points": 15
+    },
+    {
+      "id": "task_07",
+      "name": "Search inside a file",
+      "question": "Use grep to find the word 'root' inside /etc/passwd.",
+      "hint": "grep <pattern> <file>",
+      "command_pattern": "grep\\s+.*root.*passwd",
+      "output_pattern": "root",
+      "points": 15
+    },
+    {
+      "id": "task_08",
+      "name": "Check running processes",
+      "question": "List all currently running processes.",
+      "hint": "ps aux shows all processes.",
+      "command_pattern": "^ps\\s+",
+      "output_pattern": "PID|COMMAND",
+      "points": 15
+    },
+    {
+      "id": "task_09",
+      "name": "Disk usage",
+      "question": "Check how much disk space is used on the filesystem.",
+      "hint": "df -h gives human-readable disk usage.",
+      "command_pattern": "^df\\s+",
+      "output_pattern": "Filesystem|/dev/",
+      "points": 10
+    },
+    {
+      "id": "task_10",
+      "name": "Create a directory",
+      "question": "Create a new directory called mydir in your home directory.",
+      "hint": "mkdir creates directories.",
+      "command_pattern": "mkdir\\s+.*mydir",
+      "output_pattern": "",
+      "points": 10
+    },
+    {
+      "id": "task_11",
+      "name": "Move into it",
+      "question": "Change into the mydir directory you just created.",
+      "hint": "cd changes your current directory.",
+      "command_pattern": "^cd\\s+.*mydir",
+      "output_pattern": "",
+      "points": 10
+    },
+    {
+      "id": "task_12",
+      "name": "Network interfaces",
+      "question": "Display the IP address of this machine.",
+      "hint": "Try ip addr or ifconfig.",
+      "command_pattern": "^(ip\\s+addr|ifconfig)",
+      "output_pattern": "inet\\s+\\d+\\.\\d+",
+      "points": 15
+    }
+  ]
+}
